@@ -1,88 +1,70 @@
-Ridge Racer Full Scale - 3-Screen Setup
-========================================
+John Bennett's Namco System 22 link-up (MAME 0.251)
+====================================================
+
+Not official MAME. This is John Bennett's Namco C139 link-up code, released
+as MameJB_2_22.zip on 10 Feb 2023, built unmodified on MAME 0.251 (the
+version his readme specifies). Each cabinet or screen runs as its own MAME
+instance; the instances talk over local network ports 15111-15113.
+
+Source, provenance and the full list of changes:
+  https://github.com/jamesfmackenzie/mame/tree/namco-c139-jb
+  docs/jb-original/README.md (in this zip)
+His original readme and .bat files are in docs/jb-original/.
+
 
 CONTENTS
 --------
-  namcos22 / namcos22.exe   MAME emulator (namcos22 subtarget)
-  ridgeracf-3screen.sh      Triple-screen launcher (Linux / macOS)
-  ridgeracf-3screen.bat     Triple-screen launcher (Windows)
-  roms/                     Place your ROM files here
-  readme.txt                This file
+  namcos22 / namcos22.exe   MAME 0.251 with John Bennett's link-up
+  jb-link.sh / jb-link.bat  Launcher (Linux and macOS / Windows)
+  scripts/jb-link/          Launcher support: role overlay, DIP presets
+  docs/jb-original/         Provenance, John Bennett's readme and .bat files
+  roms/                     Put your ROM zips here (not included)
 
 
-REQUIREMENTS
-------------
-  - ROM set for Ridge Racer Full Scale (ridgeracf)
-    Place the ridgeracf zip file inside the roms/ folder.
-
-  - Linux only: SDL2 runtime libraries
-    Ubuntu/Debian:  sudo apt-get install libsdl2-2.0-0 libsdl2-ttf-2.0-0
-    Fedora/RHEL:    sudo dnf install SDL2 SDL2_ttf
-
-
-FIRST-RUN SETUP (required once per screen)
--------------------------------------------
-Each MAME instance needs to know which screen it represents.
-Run the setup script to configure them one at a time:
-
-  Linux / macOS:
-    chmod +x ridgeracf-3screen.sh     (first time only)
-    ./ridgeracf-3screen.sh setup
-
-  Windows:
-    ridgeracf-3screen.bat setup
-
-A window will open for each screen in turn. In each window:
-  1. Press Tab to open the MAME menu
-  2. Go to Machine Configuration
-  3. Set "PCB Role (3-Screen)" to the value shown in the terminal:
-       - First window:   Center (master)
-       - Second window:  Right Screen (forwarder)
-       - Third window:   Left Screen (slave)
-  4. Close the window — the next one will open automatically
-
-Setup only needs to be done once. Settings are saved in multiplay/.
+SUPPORTED GAMES
+---------------
+  ridgeracf   Ridge Racer Full Scale    3 screens (left, center, right).
+                                        Original incomplete dump, so
+                                        textures are wrong.
+  ridgera2    Ridge Racer 2             2 players
+  raverace    Rave Racer                2 players
 
 
 RUNNING
 -------
-  Linux / macOS:
-    ./ridgeracf-3screen.sh
+  Linux / macOS:   ./jb-link.sh ridgeracf
+  Windows:         jb-link.bat ridgeracf
 
-  Windows:
-    ridgeracf-3screen.bat
+(or ridgera2 / raverace)
 
-Three windows will open in order: center, right, left.
-Physical screen layout:  [ LEFT ] [ CENTER ] [ RIGHT ]
+One window opens per instance. Each shows its role ("LEFT (PCB 1)",
+"CENTER (PCB 2)", "PLAYER 2", ...) for its first 10 seconds. Arrange them
+left to right. For ridgeracf the launcher sets each instance's
+"PCB (screen) Select" DIP switch on first run.
 
-Press Ctrl+C (Linux/macOS) or close all windows (Windows) to stop.
+Linux / macOS: press Ctrl+C in the terminal, or close any window, to stop
+all instances. Logs are written to jb-link-logs/.
 
-
-NETWORK TOPOLOGY
-----------------
-The three instances communicate over TCP on localhost:
-
-  Center (master)       Right (forwarder)     Left (slave)
-  port 15112            port 15113            port 15111
-       |                     |                     |
-       +-------------------->+-------------------->+
-                                                   |
-       <-------------------------------------------+
-
-Ports 15111-15113 must be free on localhost.
+The instances use the same ports and cfg/nvram folders as John Bennett's
+original .bat files (cfg, cfg2, cfg3 and nvram1, nvram2, nvram3).
 
 
 TROUBLESHOOTING
 ---------------
-  "ROM not found"
-    Ensure the ridgeracf ROM zip is in the roms/ folder.
+  "ROM not found":  put the game's ROM zip in roms/.
 
-  Windows: black screen or immediate exit
-    Run setup mode first to configure PCB Role for each screen.
+  ridgeracf screens show the wrong view:  open the Tab menu in that window,
+    Machine Configuration > DIP Switches, and set "PCB (screen) Select":
+      LEFT window = Left (PCB 1), CENTER = Centre/Main (PCB 2),
+      RIGHT = Right (PCB 3).
 
-  Screens do not sync / game freezes on attract
-    Check PCB Role settings — each screen must have a unique role.
-    Re-run setup mode if needed.
+  macOS: crash report when quitting:  a known MAME 0.251 Lua shutdown bug,
+    triggered by the role label. Your settings are saved first. To avoid it:
+      JB_LINK_LABEL_SECONDS=0 ./jb-link.sh ridgeracf
 
-  macOS: "namcos22 cannot be opened because it is from an unidentified developer"
-    Right-click namcos22 -> Open -> Open (first time only).
+  macOS: "namcos22 cannot be opened because it is from an unidentified
+    developer":  right-click namcos22 > Open > Open (first time only).
+
+  Linux: needs the SDL2 runtime libraries
+    Ubuntu/Debian:  sudo apt-get install libsdl2-2.0-0 libsdl2-ttf-2.0-0
+    Fedora/RHEL:    sudo dnf install SDL2 SDL2_ttf

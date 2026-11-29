@@ -1,6 +1,5 @@
-Place your ROM files in this directory.
+Put your ROM zip files in this folder. ROMs are not included.
 
-Required ROM set for Ridge Racer Full Scale (3-screen):
-  ridgeracf   Ridge Racer Full Scale
-
-ROMs are not included and must be obtained separately.
+  ridgeracf   Ridge Racer Full Scale (3 screens)
+  ridgera2    Ridge Racer 2 (2 players)
+  raverace    Rave Racer (2 players)
