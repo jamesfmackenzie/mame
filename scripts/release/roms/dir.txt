@@ -1,0 +1,5 @@
+Put your ROM zip files in this folder. ROMs are not included.
+
+  ridgeracf   Ridge Racer Full Scale (3 screens)
+  ridgera2    Ridge Racer 2 (2 players)
+  raverace    Rave Racer (2 players)
