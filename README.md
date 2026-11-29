@@ -4,13 +4,11 @@
 
 ## John Bennett's Namco link-up (MAME 0.251)
 
-In 2021–2023 John Bennett got linked Namco System 22 games running in MAME by emulating the
-Namco C139 serial chip that connects the boards. Each cabinet (or screen) runs as its own MAME
-instance, and the instances talk over local network ports. He released his build and source as
-`MameJB_2_22.zip` on 10 Feb 2023.
-
-This branch is his source, unmodified, on MAME 0.251 (the version his readme specifies), plus
-the minimum needed to build and launch it on a modern Mac or PC.
+John Bennett got linked Namco System 22 games running in MAME by emulating the Namco C139
+serial chip that connects the boards. Each cabinet (or screen) runs as its own MAME instance,
+and the instances talk over local network ports. He started in July 2020, released a Windows
+build in September 2021, and released his source in February 2023. It was never on GitHub;
+this branch puts that source on the MAME version it was written for, so anyone can build it.
 
 | Game | Setup | Launch |
 |---|---|---|
@@ -21,10 +19,26 @@ the minimum needed to build and launch it on a modern Mac or PC.
 The real Ridge Racer Three Monitor dump (`ridgerac3m`, 2026) is not in MAME 0.251, so it can't
 run here. See [`master`](../../tree/master) for current work on that.
 
-### Build and run
+### Where it came from
+
+| Date | What | Links |
+|---|---|---|
+| Jul 2020 | He starts the work and posts progress on UKVAC | [UKVAC thread](https://www.ukvac.com/forum/threads/ridge-racer-full-scale-3-screens.66044/) |
+| Sep 2021 | First build, `Mamejb_1.zip`: Windows binary on MAME 0.222, no source | [UKVAC post](https://www.ukvac.com/forum/threads/ridge-racer-full-scale-3-screens.66044/page-2#post-499341) · [download](https://philwip.com/wp-content/uploads/2021/09/Mamejb_1.zip) ([archived](http://web.archive.org/web/20240322045354/https://philwip.com/wp-content/uploads/2021/09/Mamejb_1.zip)) |
+| Feb 2023 | **`MameJB_2_22.zip`: his source, ported to MAME 0.251. This branch.** | [Arcade Controls post](https://forum.arcadecontrols.com/index.php?topic=165638.msg1763089#msg1763089) ([archived](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html#msg1763089)) · [download](https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip) ([archived](http://web.archive.org/web/20240322044825/https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip)) |
+
+`MameJB_2_22.zip` SHA-256: `82c35df925055e260e408b4b81e4b8731956567430956ad7d6c9680ccbe8cd0f`.
+Base: the official [MAME 0.251](https://github.com/mamedev/mame/releases/tag/mame0251) release.
+His readme says the link code is unchanged since the previous release. Full provenance, file
+hashes and the list of non-JB changes: [`docs/jb-original/`](docs/jb-original/README.md).
+
+### Download or build
+
+Prebuilt binaries for Windows, macOS and Linux, built from this branch:
+[jb-r1](../../releases/tag/jb-r1).
 
 ```sh
-make SUBTARGET=namcos22 NOWERROR=1   # NOWERROR keeps his files unmodified (see below)
+make SUBTARGET=namcos22 NOWERROR=1   # NOWERROR keeps his files unmodified (see docs/jb-original/)
 # put your ROM zips in roms/
 ./jb-link.sh ridgeracf                # Windows: jb-link.bat ridgeracf
 ```
@@ -42,8 +56,9 @@ window's role ("LEFT (PCB 1)", "PLAYER 2", ...) for its first 10 seconds. Logs g
 - **Not his:** four build fixes in MAME's bundled code for modern macOS compilers, a build
   filter, the launchers and role overlay, and release packaging. Each is listed in
   [`docs/jb-original/README.md`](docs/jb-original/README.md). None touches his code.
-- **Related:** SailorSat's later C139 implementation (MAME PR #13867) is preserved on
-  [`namco-c139-ss`](../../tree/namco-c139-ss).
+- **Related:** SailorSat's later C139 implementation is MAME
+  [PR #13867](https://github.com/mamedev/mame/pull/13867), open since June 2025. His
+  Feb 2023 post shares this source partly for her: "hope it's of some interest, Sailorsat".
 
 ---
 

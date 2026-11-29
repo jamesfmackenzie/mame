@@ -3,20 +3,50 @@
 This folder documents where the link-up code on this branch came from, and
 exactly what differs from what John Bennett released.
 
-## The original release
+## History
+
+| Date | Event | Source |
+|---|---|---|
+| 21 Jul 2020 | Starts the UKVAC thread "Ridge Racer Full Scale (3 screens)": "I've been tinkering a bit with MAME, and finally got somewhere" | [UKVAC thread](https://www.ukvac.com/forum/threads/ridge-racer-full-scale-3-screens.66044/) |
+| 10 Sep 2021 | Releases `Mamejb_1.zip` (see below) | [UKVAC post](https://www.ukvac.com/forum/threads/ridge-racer-full-scale-3-screens.66044/page-2#post-499341) |
+| 20 Sep 2021 | flybynight starts an Arcade Controls thread about it, "Ridge Racer 2 and Rave Racer link play working in MAME WIP test build". It becomes the main discussion thread, and John joins in Oct 2021 | [Arcade Controls thread](https://forum.arcadecontrols.com/index.php?topic=165638.0) ([archived](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html)) |
+| 7 Feb 2023 | "Apologies Sailorsat, I know I promised to put the code out there, but I really wanted to port it to the latest MAME and tidy it up." | [post](https://forum.arcadecontrols.com/index.php?topic=165638.msg1763037#msg1763037) ([archived](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html#msg1763037)) |
+| 10 Feb 2023 | Releases `MameJB_2_22.zip`: "That's my linkup code ported to the latest MAME ... and in the .zip file is the source code for the files I edited, hope it's of some interest, Sailorsat" | [post](https://forum.arcadecontrols.com/index.php?topic=165638.msg1763089#msg1763089) ([archived](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html#msg1763089)) |
+
+Both zips are hosted on philwip.com, a Bennett family blog (John posts there as
+`johnwbennettuk`). The Wayback Machine copies below are byte-identical to the live files
+(checked 29 Nov 2026).
+
+## The source release (this branch): `MameJB_2_22.zip`
 
 | | |
 |---|---|
 | Author | John Bennett |
-| Release | `MameJB_2_22.zip`, "Namco Linkup build of MAME, 10_2_2023" (10 Feb 2023) |
-| Shared at | Arcade Controls forum, "Ridge Racer 2 and Rave Racer link play working in MAME WIP test build" ([thread](https://forum.arcadecontrols.com/index.php?topic=165638.0), [archived copy](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html)) |
-| Download | `https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip` |
-| Zip SHA-256 | `82c35df925055e260e408b4b81e4b8731956567430956ad7d6c9680ccbe8cd0f` |
+| Release | "Namco Linkup build of MAME, 10_2_2023" (10 Feb 2023) |
+| Download | [`MameJB_2_22.zip`](https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip) ([archived](http://web.archive.org/web/20240322044825/https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip)) |
+| SHA-256 | `82c35df925055e260e408b4b81e4b8731956567430956ad7d6c9680ccbe8cd0f` |
 | Contents | `jb_build.exe` (Windows build), `Linkup Source Code/` (4 files), 4 `linkup*.bat` launchers, `Readme.txt` |
 | MAME base | 0.251. His readme says "Download MAME 0.251 or thereabouts", and his `jb_build.exe` reports version `0.251 (unknown)`, the string a build of the official 0.251 source produces |
 
 His `Readme.txt` and `.bat` files are kept here unmodified (byte-for-byte,
 including their original line endings). `jb_build.exe` is not included.
+
+His readme says: "No changes since the last version in the linkup support, but porting to
+latest MAME results in better graphics." The earlier release has no source, so this can't
+be checked file by file.
+
+## The earlier binary release: `Mamejb_1.zip`
+
+| | |
+|---|---|
+| Release | 10 Sep 2021, on UKVAC: "folk wanted to have a try of the multiplayer linkup WIP" |
+| Download | [`Mamejb_1.zip`](https://philwip.com/wp-content/uploads/2021/09/Mamejb_1.zip) ([archived](http://web.archive.org/web/20240322045354/https://philwip.com/wp-content/uploads/2021/09/Mamejb_1.zip)) |
+| SHA-256 | `2e672607bbd9313f4f1ccffb14096b4899fe354f774824df5529e4ab86450294` |
+| Contents | A full Windows MAME folder (`Mame221/`) with his `jb_build64.exe` (built 2 Sep 2021, reports `0.222 (unknown)`), the same 4 `linkup*.bat` launchers (dated 9 Sep 2021), and his own cfg/nvram folders. **No source code.** |
+
+His 2023 `.bat` files are identical to the 2021 ones except for the executable name
+(`jb_build64` became `jb_build`), so the ports, folders and ring order date from 2021.
+Nothing from this release is on the branch, since there is no source to build.
 
 ## His source files on this branch
 
