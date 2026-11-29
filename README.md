@@ -1,3 +1,44 @@
+> [!IMPORTANT]
+> **This is a fork of MAME, not official MAME.** It's a work-in-progress emulation of the
+> **Namco C139** serial link chip, used to run multi-screen **Ridge Racer** cabinets in MAME.
+> MAME's own README follows below.
+
+## Namco C139 link-up: three-screen Ridge Racer in MAME
+
+Namco's 1990s arcade games link their boards through a serial chip, the C139: cabinets for
+multiplayer, and multi-screen cabinets like Ridge Racer Full Scale and the Ridge Racer Three
+Monitor Version. In official MAME the C139 is still a stub, so none of these links work.
+
+**This branch (`master`)** is my C139 implementation on current MAME: a register model of the
+chip, links between MAME instances over local TCP, and explicit left/center/right roles. It runs
+the **Ridge Racer Three Monitor Version** (`ridgerac3m`, dumped in April 2026) across three
+linked instances, plus Ridge Racer Full Scale (`ridgeracf`, an incomplete dump with wrong
+textures). Status: three-screen attract mode verified; full gameplay testing and some known
+fixes are still to do. Not yet submitted to MAME. Design notes:
+[`C139_TECHNICAL_REFERENCE.md`](C139_TECHNICAL_REFERENCE.md).
+
+```sh
+make SUBTARGET=namcos22
+# put your ROM zips in roms/
+bash scripts/release/ridgerac3m-3screen.sh   # set each window's DIP switches on first run (see the script)
+```
+
+Test builds: [releases](../../releases) (`test-v0.0.x`).
+
+### Earlier work, preserved
+
+This builds on two people's earlier C139 work. Their code is preserved on this fork, unmodified,
+each on the MAME version it was written for, with launchers, docs and release builds:
+
+| Branch | Whose work | What it is | Release |
+|---|---|---|---|
+| [`namco-c139-jb`](../../tree/namco-c139-jb) | John Bennett | His link-up source (`MameJB_2_22.zip`, Feb 2023), never on GitHub before, on MAME 0.251. Ridge Racer Full Scale, Ridge Racer 2, Rave Racer | [jb-r1](../../releases/tag/jb-r1) |
+| [`namco-c139-ss-pr13867`](../../tree/namco-c139-ss-pr13867) | Ariane Fugmann (SailorSat) | Her MAME [pull request #13867](https://github.com/mamedev/mame/pull/13867) (June 2025, open), exactly as submitted. Namco System 2, 21 (Driver's Eyes) and 22 | [ss-pr13867-r1](../../releases/tag/ss-pr13867-r1) |
+| [`namco-c139-ss-new`](../../tree/namco-c139-ss-new) | Ariane Fugmann (SailorSat) | Her later, unsubmitted rewrite (`new_c139`, July 2025), based on measurements of a real chip; adds System 23. Work in progress | [ss-new-r1](../../releases/tag/ss-new-r1) |
+
+---
+
+
 # MAME
 
 ## What is MAME?
