@@ -57,9 +57,13 @@ window's role ("LEFT (PCB 1)", "PLAYER 2", ...) for its first 10 seconds. Logs g
 - **Not his:** four build fixes in MAME's bundled code for modern macOS compilers, a build
   filter, the launchers and role overlay, and release packaging. Each is listed in
   [`docs/jb-link/README.md`](docs/jb-link/README.md). None touches his code.
-- **Related:** SailorSat's later C139 implementation is MAME
-  [PR #13867](https://github.com/mamedev/mame/pull/13867), open since June 2025. His
-  Feb 2023 post shares this source partly for her: "hope it's of some interest, Sailorsat".
+- **Related:** Ariane Fugmann (SailorSat) built on his code. His Feb 2023 post shares this
+  source partly for her ("hope it's of some interest, Sailorsat"), and her work credits him.
+  Both of her versions are packaged on this fork the same way:
+  - [`namco-c139-ss-pr13867`](../../tree/namco-c139-ss-pr13867): her MAME
+    [PR #13867](https://github.com/mamedev/mame/pull/13867) (June 2025, open, unmerged), unmodified
+  - [`namco-c139-ss-new`](../../tree/namco-c139-ss-new): her later, unsubmitted rewrite
+    (`new_c139`, July 2025), unmodified
 
 ---
 

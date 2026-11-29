@@ -72,6 +72,15 @@ I did into something decent, but it's now sat in code review for a year now".
 
 Nothing from this release is on the branch, since there is no source to build.
 
+## Where his work went next
+
+Ariane Fugmann (SailorSat) developed his code further: her MAME pull request
+[#13867](https://github.com/mamedev/mame/pull/13867) (June 2025, still open) credits him in
+its copyright line, and her later rewrite (`new_c139`, July 2025) was never submitted. Both
+are on this fork, unmodified and packaged like this branch:
+[`namco-c139-ss-pr13867`](../../../../tree/namco-c139-ss-pr13867) and
+[`namco-c139-ss-new`](../../../../tree/namco-c139-ss-new).
+
 ## His source files on this branch
 
 All four files are in `src/mame/namco/` exactly as he released them, applied on
