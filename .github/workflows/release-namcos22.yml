@@ -110,7 +110,7 @@ jobs:
     - name: Build (Windows)
       if: matrix.os == 'windows-latest'
       shell: msys2 {0}
-      run: make -j3 SUBTARGET=namcos22 SOURCEFILTER=src/mame/namcos22.flt NOWERROR=1 MINGW64=/mingw64 PTR64=1 ARCHOPTS_CXX="-include cstdint"  # 0.251 needs MINGW64 set; current GCC no longer pulls in <cstdint> indirectly
+      run: make -j3 SUBTARGET=namcos22 SOURCEFILTER=src/mame/namcos22.flt NOWERROR=1 MINGW64=/mingw64 PTR64=1 ARCHOPTS_CXX="-include cstdint" PRECOMPILE=0  # 0.251 needs MINGW64 set; current GCC no longer pulls in <cstdint> indirectly, and a forced include stops GCC using the precompiled header
 
     - name: Bundle binary (Windows)
       if: matrix.os == 'windows-latest'
