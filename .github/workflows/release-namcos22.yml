@@ -39,7 +39,7 @@ jobs:
       if: matrix.os == 'ubuntu-latest'
       run: |
         sudo apt-get update
-        sudo apt-get install -y clang libsdl2-dev libsdl2-ttf-dev libfontconfig-dev libasound2-dev libxinerama-dev libxi-dev qt6-base-dev qt6-base-dev-tools
+        sudo apt-get install -y clang libsdl2-dev libsdl2-ttf-dev libfontconfig-dev libasound2-dev libxinerama-dev libxi-dev qtbase5-dev qtbase5-dev-tools  # MAME 0.251's debugger uses Qt5
 
     - name: Install dependencies (macOS)
       if: matrix.os == 'macos-latest'
@@ -100,7 +100,7 @@ jobs:
     - name: Build (Windows)
       if: matrix.os == 'windows-latest'
       shell: msys2 {0}
-      run: make -j3 SUBTARGET=namcos22 SOURCEFILTER=src/mame/namcos22.flt NOWERROR=1
+      run: make -j3 SUBTARGET=namcos22 SOURCEFILTER=src/mame/namcos22.flt NOWERROR=1 MINGW64=/mingw64 PTR64=1  # 0.251 needs MINGW64 set explicitly
 
     - name: Bundle binary (Windows)
       if: matrix.os == 'windows-latest'
@@ -134,10 +134,13 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         gh release delete "${{ github.event.inputs.tag }}" --yes 2>/dev/null || true
+        (cd artifacts && sha256sum */*.zip | sed 's| [^ ]*/| |' > SHA256SUMS && cat SHA256SUMS)
         gh release create "${{ github.event.inputs.tag }}" \
           --target "${{ github.sha }}" \
+          --prerelease --latest=false \
           --title "John Bennett's Namco link-up (MAME 0.251) - ${{ github.event.inputs.tag }}" \
-          --notes "Not official MAME. John Bennett's Namco System 22 link-up (MameJB_2_22.zip, 10 Feb 2023), built unmodified on MAME 0.251. Games: Ridge Racer Full Scale (3 screens), Ridge Racer 2 and Rave Racer (2 players). Unzip, put ROMs in roms/, run jb-link.sh <game> (Windows: jb-link.bat <game>). Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/jb-original/ for provenance." \
+          --notes "Not official MAME. John Bennett's Namco System 22 link-up (MameJB_2_22.zip, 10 Feb 2023), built unmodified on MAME 0.251. Games: Ridge Racer Full Scale (3 screens), Ridge Racer 2 and Rave Racer (2 players). Unzip, put ROMs in roms/, run jb-link.sh <game> (Windows: jb-link.bat <game>). These binaries are rebuilt from his unmodified source; his original Windows build is in MameJB_2_22.zip (https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip). Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/jb-original/ for provenance." \
           artifacts/namcos22-linux/namcos22-linux.zip \
           artifacts/namcos22-macos/namcos22-macos.zip \
-          artifacts/namcos22-windows/namcos22-windows.zip
+          artifacts/namcos22-windows/namcos22-windows.zip \
+          artifacts/SHA256SUMS
