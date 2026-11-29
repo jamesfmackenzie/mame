@@ -1,0 +1,157 @@
+name: Release (namcoc139)
+
+# Builds SailorSat's unsubmitted new_c139 (unmodified, on her PR #13867) for Windows, macOS and Linux and,
+# optionally, publishes a GitHub pre-release. Run manually from the Actions tab.
+# The file is named release-namcos22.yml because GitHub only offers manual runs
+# for workflow files that also exist on the default branch (master has one).
+# Build recipes follow MAME's own CI at this branch's base commit.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. ss-new-r1)'
+        required: true
+      publish:
+        description: 'Publish a GitHub release (off = build and upload workflow artifacts only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  SUBTARGET: namcoc139
+  SOURCEFILTER: src/mame/namcoc139.flt
+  NOWERROR: 1
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux
+            binary: namcoc139-linux.zip
+          - os: macos-latest
+            name: macos
+            binary: namcoc139-macos.zip
+          - os: windows-latest
+            name: windows
+            binary: namcoc139-windows.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@main
+      with:
+        fetch-depth: 0
+
+    - name: Install dependencies (Linux)
+      if: matrix.name == 'linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang libsdl2-dev libsdl2-ttf-dev libfontconfig-dev libasound2-dev libxinerama-dev libxi-dev qtbase5-dev qtbase5-dev-tools
+
+    - name: Install dependencies (macOS)
+      if: matrix.name == 'macos'
+      # Homebrew's sdl2 is now sdl2-compat (a shim over SDL3); use the official SDL2 framework.
+      run: |
+        brew install python3
+        curl -fsSL -o SDL2.dmg https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.dmg
+        hdiutil attach SDL2.dmg -mountpoint /Volumes/SDL2 -nobrowse -quiet
+        sudo cp -R /Volumes/SDL2/SDL2.framework /Library/Frameworks/
+        hdiutil detach /Volumes/SDL2 -quiet
+
+    - name: Set up MSYS2 (Windows)
+      if: matrix.name == 'windows'
+      uses: msys2/setup-msys2@v2
+      with:
+        msystem: MINGW64
+        install: git make zip mingw-w64-x86_64-gcc mingw-w64-x86_64-python mingw-w64-x86_64-lld mingw-w64-x86_64-llvm mingw-w64-x86_64-libc++
+
+    - name: Build (Linux)
+      if: matrix.name == 'linux'
+      env:
+        OVERRIDE_CC: clang
+        OVERRIDE_CXX: clang++
+      run: make -j3
+
+    - name: Build (macOS)
+      if: matrix.name == 'macos'
+      run: make -j3
+
+    - name: Build (Windows)
+      if: matrix.name == 'windows'
+      shell: msys2 {0}
+      env:
+        OVERRIDE_AR: llvm-ar
+        OVERRIDE_CC: gcc
+        OVERRIDE_CXX: g++
+        ARCHOPTS: -fuse-ld=lld
+      run: make -j3
+
+    - name: Package (Linux)
+      if: matrix.name == 'linux'
+      run: |
+        cp scripts/release/readme.txt readme.txt
+        chmod +x ss-link.sh
+        mkdir -p roms && cp scripts/release/roms/dir.txt roms/
+        zip -r namcoc139-linux.zip namcoc139 ss-link.sh scripts/ss-link/ docs/ss-link/ readme.txt roms/
+
+    - name: Package (macOS)
+      if: matrix.name == 'macos'
+      run: |
+        mkdir -p Frameworks
+        cp -R /Library/Frameworks/SDL2.framework Frameworks/
+        install_name_tool -add_rpath @executable_path/Frameworks namcoc139
+        codesign --force --sign - namcoc139
+        otool -L namcoc139 | grep -i sdl
+        perl -e 'alarm 60; exec @ARGV' ./namcoc139 -version   # smoke test; fails instead of hanging
+        cp scripts/release/readme.txt readme.txt
+        chmod +x ss-link.sh
+        mkdir -p roms && cp scripts/release/roms/dir.txt roms/
+        zip -ry namcoc139-macos.zip namcoc139 Frameworks/ ss-link.sh scripts/ss-link/ docs/ss-link/ readme.txt roms/
+
+    - name: Package (Windows)
+      if: matrix.name == 'windows'
+      shell: msys2 {0}
+      run: |
+        ./namcoc139.exe -version
+        cp scripts/release/readme.txt readme.txt
+        mkdir -p roms && cp scripts/release/roms/dir.txt roms/
+        zip -r namcoc139-windows.zip namcoc139.exe ss-link.bat scripts/ss-link/ docs/ss-link/ readme.txt roms/
+
+    - name: Upload binary
+      uses: actions/upload-artifact@main
+      with:
+        name: namcoc139-${{ matrix.name }}
+        path: ${{ matrix.binary }}
+        if-no-files-found: error
+
+  release:
+    needs: build
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@main
+
+    - name: Download all binaries
+      uses: actions/download-artifact@main
+      with:
+        path: artifacts/
+
+    - name: Create GitHub release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release delete "${{ github.event.inputs.tag }}" --yes 2>/dev/null || true
+        (cd artifacts && sha256sum */*.zip | sed 's| [^ ]*/| |' > SHA256SUMS && cat SHA256SUMS)
+        gh release create "${{ github.event.inputs.tag }}" \
+          --target "${{ github.sha }}" \
+          --prerelease --latest=false \
+          --title "SailorSat's new_c139 (unsubmitted, Jul 2025) - ${{ github.event.inputs.tag }}" \
+          --notes "Not official MAME. Ariane Fugmann (SailorSat)'s unsubmitted rewrite of the Namco C139 link chip (new_c139, https://github.com/SailorSat/C139 commit 00b6066, Jul 2025), unmodified, on her MAME pull request #13867. Covers Namco System 2, 21, 22, Super 22 and System 23. Work in progress: in testing, Ridge Racer Full Scale's side screens don't start with this version (her PR #13867 build does). Unzip, put ROMs in roms/, run ss-link.sh <game> (Windows: ss-link.bat <game>). Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/ss-link/ for provenance." \
+          artifacts/namcoc139-linux/namcoc139-linux.zip \
+          artifacts/namcoc139-macos/namcoc139-macos.zip \
+          artifacts/namcoc139-windows/namcoc139-windows.zip \
+          artifacts/SHA256SUMS
