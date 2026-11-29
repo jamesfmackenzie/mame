@@ -1,0 +1,1 @@
+jb_build -w -cfg_directory cfg2 -nvram_directory nvram2 -comm_localport 15112 -comm_remoteport 15113 -comm_localhost 0.0.0.0 -comm_remotehost 127.0.0.1
