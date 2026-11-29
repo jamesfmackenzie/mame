@@ -8,8 +8,8 @@ instance; the instances talk over local network ports 15111-15113.
 
 Source, provenance and the full list of changes:
   https://github.com/jamesfmackenzie/mame/tree/namco-c139-jb
-  docs/jb-original/README.md (in this zip)
-His original readme and .bat files are in docs/jb-original/.
+  docs/jb-link/README.md (in this zip)
+His original readme and .bat files are in docs/jb-link/original/.
 
 
 CONTENTS
@@ -17,7 +17,7 @@ CONTENTS
   namcos22 / namcos22.exe   MAME 0.251 with John Bennett's link-up
   jb-link.sh / jb-link.bat  Launcher (Linux and macOS / Windows)
   scripts/jb-link/          Launcher support: role overlay, DIP presets
-  docs/jb-original/         Provenance, John Bennett's readme and .bat files
+  docs/jb-link/             Provenance; original/ has John Bennett's readme and .bat files
   roms/                     Put your ROM zips here (not included)
 
 

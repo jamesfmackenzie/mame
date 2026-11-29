@@ -31,7 +31,7 @@ run here. See [`master`](../../tree/master) for current work on that.
 `MameJB_2_22.zip` SHA-256: `82c35df925055e260e408b4b81e4b8731956567430956ad7d6c9680ccbe8cd0f`.
 Base: the official [MAME 0.251](https://github.com/mamedev/mame/releases/tag/mame0251) release.
 His readme says the link code is unchanged since the previous release. Full provenance, file
-hashes and the list of non-JB changes: [`docs/jb-original/`](docs/jb-original/README.md).
+hashes and the list of non-JB changes: [`docs/jb-link/`](docs/jb-link/README.md).
 
 ### Download or build
 
@@ -39,7 +39,7 @@ Prebuilt binaries for Windows, macOS and Linux, built from this branch:
 [jb-r1](../../releases/tag/jb-r1).
 
 ```sh
-make SUBTARGET=namcos22 NOWERROR=1   # NOWERROR keeps his files unmodified (see docs/jb-original/)
+make SUBTARGET=namcos22 NOWERROR=1   # NOWERROR keeps his files unmodified (see docs/jb-link/)
 # put your ROM zips in roms/
 ./jb-link.sh ridgeracf                # Windows: jb-link.bat ridgeracf
 ```
@@ -53,10 +53,10 @@ window's role ("LEFT (PCB 1)", "PLAYER 2", ...) for its first 10 seconds. Logs g
 
 - **His:** `src/mame/namco/namco_c139.cpp/.h` and `src/mame/namco/namcos22.cpp/.h`,
   identical to his zip (line endings aside). Git tag `jb-original` marks the import.
-  His readme and `.bat` files are in [`docs/jb-original/`](docs/jb-original/).
+  His readme and `.bat` files are in [`docs/jb-link/original/`](docs/jb-link/original/), byte-for-byte.
 - **Not his:** four build fixes in MAME's bundled code for modern macOS compilers, a build
   filter, the launchers and role overlay, and release packaging. Each is listed in
-  [`docs/jb-original/README.md`](docs/jb-original/README.md). None touches his code.
+  [`docs/jb-link/README.md`](docs/jb-link/README.md). None touches his code.
 - **Related:** SailorSat's later C139 implementation is MAME
   [PR #13867](https://github.com/mamedev/mame/pull/13867), open since June 2025. His
   Feb 2023 post shares this source partly for her: "hope it's of some interest, Sailorsat".

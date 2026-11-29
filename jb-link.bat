@@ -2,7 +2,7 @@
 rem jb-link.bat - launch John Bennett's Namco System 22 link-up (Feb 2023), Windows
 rem
 rem Same wiring as the linkup*.bat files in John Bennett's MameJB_2_22.zip
-rem (see docs\jb-original\): same ports, cfg/nvram folders and ring order.
+rem (see docs\jb-link\original\): same ports, cfg/nvram folders and ring order.
 rem Adds: one command per game, ridgeracf DIP switches preset on first run,
 rem and an on-screen role label for the first few seconds.
 rem

@@ -83,7 +83,7 @@ jobs:
         cp scripts/release/readme.txt readme.txt
         chmod +x jb-link.sh
         mkdir -p roms && cp scripts/release/roms/dir.txt roms/
-        zip -r namcos22-linux.zip namcos22 jb-link.sh scripts/jb-link/ docs/jb-original/ readme.txt roms/
+        zip -r namcos22-linux.zip namcos22 jb-link.sh scripts/jb-link/ docs/jb-link/ readme.txt roms/
 
     - name: Build (macOS)
       if: matrix.os == 'macos-latest'
@@ -105,7 +105,7 @@ jobs:
         cp scripts/release/readme.txt readme.txt
         chmod +x jb-link.sh
         mkdir -p roms && cp scripts/release/roms/dir.txt roms/
-        zip -ry namcos22-macos.zip namcos22 Frameworks/ jb-link.sh scripts/jb-link/ docs/jb-original/ readme.txt roms/
+        zip -ry namcos22-macos.zip namcos22 Frameworks/ jb-link.sh scripts/jb-link/ docs/jb-link/ readme.txt roms/
 
     - name: Build (Windows)
       if: matrix.os == 'windows-latest'
@@ -118,7 +118,7 @@ jobs:
       run: |
         cp scripts/release/readme.txt readme.txt
         mkdir -p roms && cp scripts/release/roms/dir.txt roms/
-        zip -r namcos22-windows.zip namcos22.exe jb-link.bat scripts/jb-link/ docs/jb-original/ readme.txt roms/
+        zip -r namcos22-windows.zip namcos22.exe jb-link.bat scripts/jb-link/ docs/jb-link/ readme.txt roms/
 
     - name: Upload binary
       uses: actions/upload-artifact@main
@@ -149,7 +149,7 @@ jobs:
           --target "${{ github.sha }}" \
           --prerelease --latest=false \
           --title "John Bennett's Namco link-up (MAME 0.251) - ${{ github.event.inputs.tag }}" \
-          --notes "Not official MAME. John Bennett's Namco System 22 link-up (MameJB_2_22.zip, 10 Feb 2023), built unmodified on MAME 0.251. Games: Ridge Racer Full Scale (3 screens), Ridge Racer 2 and Rave Racer (2 players). Unzip, put ROMs in roms/, run jb-link.sh <game> (Windows: jb-link.bat <game>). These binaries are rebuilt from his unmodified source; his original Windows build is in MameJB_2_22.zip (https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip). Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/jb-original/ for provenance." \
+          --notes "Not official MAME. John Bennett's Namco System 22 link-up (MameJB_2_22.zip, 10 Feb 2023), built unmodified on MAME 0.251. Games: Ridge Racer Full Scale (3 screens), Ridge Racer 2 and Rave Racer (2 players). Unzip, put ROMs in roms/, run jb-link.sh <game> (Windows: jb-link.bat <game>). These binaries are rebuilt from his unmodified source; his original Windows build is in MameJB_2_22.zip (https://philwip.com/wp-content/uploads/2023/02/MameJB_2_22.zip). Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/jb-link/ for provenance." \
           artifacts/namcos22-linux/namcos22-linux.zip \
           artifacts/namcos22-macos/namcos22-macos.zip \
           artifacts/namcos22-windows/namcos22-windows.zip \

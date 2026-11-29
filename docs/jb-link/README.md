@@ -1,7 +1,9 @@
 # John Bennett's Namco link-up: provenance and changes
 
 This folder documents where the link-up code on this branch came from, and
-exactly what differs from what John Bennett released.
+exactly what differs from what John Bennett released. This file is written by the
+branch maintainer, not by John Bennett. His own files are in [`original/`](original/),
+byte-for-byte as released.
 
 ## History
 
@@ -29,8 +31,8 @@ The 2021 and 2023 zips are hosted on philwip.com, a Bennett family blog (John po
 | Contents | `jb_build.exe` (Windows build), `Linkup Source Code/` (4 files), 4 `linkup*.bat` launchers, `Readme.txt` |
 | MAME base | 0.251. His readme says "Download MAME 0.251 or thereabouts", and his `jb_build.exe` reports version `0.251 (unknown)`, the string a build of the official 0.251 source produces |
 
-His `Readme.txt` and `.bat` files are kept here unmodified (byte-for-byte,
-including their original line endings). `jb_build.exe` is not included.
+His `Readme.txt` and `.bat` files are kept unmodified in [`original/`](original/)
+(byte-for-byte, including their original line endings). `jb_build.exe` is not included.
 
 His readme says: "No changes since the last version in the linkup support, but porting to
 latest MAME results in better graphics." The earlier release has no source, so this can't

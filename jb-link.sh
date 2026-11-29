@@ -3,7 +3,7 @@
 # jb-link.sh - launch John Bennett's Namco System 22 link-up (Feb 2023)
 #
 # Starts one MAME instance per cabinet/screen, wired exactly like the .bat
-# files in John Bennett's MameJB_2_22.zip (see docs/jb-original/): same ports,
+# files in John Bennett's MameJB_2_22.zip (see docs/jb-link/original/): same ports,
 # same cfg/nvram folder names, same ring order (1 -> 2 -> 3 -> 1).
 #
 # Conveniences added on top of his .bat files (none change emulation):
