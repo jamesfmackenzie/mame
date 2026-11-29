@@ -12,8 +12,9 @@ exactly what differs from what John Bennett released.
 | 20 Sep 2021 | flybynight starts an Arcade Controls thread about it, "Ridge Racer 2 and Rave Racer link play working in MAME WIP test build". It becomes the main discussion thread, and John joins in Oct 2021 | [Arcade Controls thread](https://forum.arcadecontrols.com/index.php?topic=165638.0) ([archived](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html)) |
 | 7 Feb 2023 | "Apologies Sailorsat, I know I promised to put the code out there, but I really wanted to port it to the latest MAME and tidy it up." | [post](https://forum.arcadecontrols.com/index.php?topic=165638.msg1763037#msg1763037) ([archived](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html#msg1763037)) |
 | 10 Feb 2023 | Releases `MameJB_2_22.zip`: "That's my linkup code ported to the latest MAME ... and in the .zip file is the source code for the files I edited, hope it's of some interest, Sailorsat" | [post](https://forum.arcadecontrols.com/index.php?topic=165638.msg1763089#msg1763089) ([archived](http://web.archive.org/web/20240321175634/http://forum.arcadecontrols.com/index.php/topic,165638.0/all.html#msg1763089)) |
+| 12 Apr 2026 | Releases `RR3_mame.zip` (see below) with his video about buying a Three Monitor cabinet: "Try the (rather rough) special version of MAME here" | [YouTube video](https://www.youtube.com/watch?v=GmyMT3oPO-g) |
 
-Both zips are hosted on philwip.com, a Bennett family blog (John posts there as
+The 2021 and 2023 zips are hosted on philwip.com, a Bennett family blog (John posts there as
 `johnwbennettuk`). The Wayback Machine copies below are byte-identical to the live files
 (checked 29 Nov 2026).
 
@@ -46,6 +47,27 @@ be checked file by file.
 
 His 2023 `.bat` files are identical to the 2021 ones except for the executable name
 (`jb_build64` became `jb_build`), so the ports, folders and ring order date from 2021.
+Nothing from this release is on the branch, since there is no source to build.
+
+## The later binary release: `RR3_mame.zip`
+
+| | |
+|---|---|
+| Release | 12 Apr 2026, linked from the description of his video "Part 1. The ridiculous purchase." |
+| Download | [`RR3_mame.zip`](https://drive.google.com/file/d/1LdpdFC1LKzhHaf0oPDM2pCFwEhYuqQUw/view) on Google Drive (the Wayback Machine has the page, not the file) |
+| SHA-256 | `891bb215ff5ce376dba372ee8673158025d02302487e63634c8b8ce90a66017d` |
+| Contents | A full Windows MAME folder with his `rr3_mame.exe` (built 12 Apr 2026, reports `0.251 (unknown)`), `linkup_left`/`centre`/`right.bat`, `Readme.txt` and his own cfg/nvram folders. **No source code.** |
+
+The binary is MAME 0.251 with his link code, plus Ridge Racer Three Monitor Version
+(`ridgerac3m`), dumped from the cabinet he bought in April 2026. Its launchers use the same
+ports, folders and ring order as the 2023 three-screen setup. Without source, it can't be
+told whether the link code itself changed.
+
+His readme says the three-screen hardware isn't a ring: "The real game isn't actually a
+network 'loop' - the centre PCB sends data to the left and right and expects nothing back."
+And on getting this into MAME: "Sailorsat did a superb job making the early C139 linkup code
+I did into something decent, but it's now sat in code review for a year now".
+
 Nothing from this release is on the branch, since there is no source to build.
 
 ## His source files on this branch
