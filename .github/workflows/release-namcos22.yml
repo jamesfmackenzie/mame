@@ -2,6 +2,8 @@ name: Release (namcoc139)
 
 # Builds SailorSat's PR #13867 (unmodified) for Windows, macOS and Linux and,
 # optionally, publishes a GitHub pre-release. Run manually from the Actions tab.
+# The file is named release-namcos22.yml because GitHub only offers manual runs
+# for workflow files that also exist on the default branch (master has one).
 # Build recipes follow MAME's own CI at this branch's base commit.
 
 on:

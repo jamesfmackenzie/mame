@@ -45,7 +45,7 @@ hers. Git tag `ss-pr13867` marks her last commit.
   first 10 seconds.
 - `src/mame/namcoc139.flt`: build filter, so `SUBTARGET=namcoc139` builds just
   the five drivers her PR changes.
-- `.github/workflows/release-namcoc139.yml` and `scripts/release/`: release
+- `.github/workflows/release-namcos22.yml` (named to match the workflow on `master`, which GitHub requires for manual runs) and `scripts/release/`: release
   builds. MAME's own CI workflows were removed from this branch so pushes to
   this fork don't run full MAME builds.
 - This folder and the README banner.
