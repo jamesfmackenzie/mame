@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. namco-c139-2026-04-13)'
+        description: 'Release tag (e.g. namco-c139-jb-r1)'
         required: true
+      publish:
+        description: 'Publish a GitHub release (off = build and upload workflow artifacts only)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,7 +43,7 @@ jobs:
 
     - name: Install dependencies (macOS)
       if: matrix.os == 'macos-latest'
-      run: brew install python3 sdl3 dylibbundler
+      run: brew install python3 sdl2 sdl2_ttf dylibbundler  # MAME 0.251 uses SDL2
 
     - name: Set up MSYS2 (Windows)
       if: matrix.os == 'windows-latest'
@@ -115,6 +119,7 @@ jobs:
 
   release:
     needs: build
+    if: ${{ inputs.publish }}
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@main
@@ -130,8 +135,9 @@ jobs:
       run: |
         gh release delete "${{ github.event.inputs.tag }}" --yes 2>/dev/null || true
         gh release create "${{ github.event.inputs.tag }}" \
-          --title "${{ github.event.inputs.tag }}" \
-          --notes "namcos22 binaries built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`." \
+          --target "${{ github.sha }}" \
+          --title "John Bennett's Namco link-up (MAME 0.251) - ${{ github.event.inputs.tag }}" \
+          --notes "Not official MAME. John Bennett's Namco System 22 link-up (MameJB_2_22.zip, 10 Feb 2023), built unmodified on MAME 0.251. Games: Ridge Racer Full Scale (3 screens), Ridge Racer 2 and Rave Racer (2 players). Unzip, put ROMs in roms/, run jb-link.sh <game> (Windows: jb-link.bat <game>). Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/jb-original/ for provenance." \
           artifacts/namcos22-linux/namcos22-linux.zip \
           artifacts/namcos22-macos/namcos22-macos.zip \
           artifacts/namcos22-windows/namcos22-windows.zip
