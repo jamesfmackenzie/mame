@@ -1,3 +1,62 @@
+> [!IMPORTANT]
+> **This is not official MAME.** It's a packaging of **SailorSat's Namco C139 link-up, MAME pull
+> request [#13867](https://github.com/mamedev/mame/pull/13867)** (June 2025), unmodified, made easy
+> to build and run. MAME's own README follows below.
+
+## SailorSat's Namco C139 link-up (MAME PR #13867)
+
+Namco's 1990s racing games link their boards through a serial chip, the C139: cabinets for
+multiplayer, and multi-screen cabinets like Ridge Racer Full Scale. In MAME the C139 has only ever
+been a stub. Ariane Fugmann (SailorSat) emulated it properly, with each board running as its own
+MAME instance talking over local network ports, and submitted it to MAME as pull request #13867.
+It hasn't been reviewed or merged. Her own branch has MAME's stock README and no builds, so this
+branch packages it: **her two commits, exactly as in the PR (same commit hashes, same MAME
+base)**, plus launchers, docs and release builds.
+
+| | |
+|---|---|
+| Her pull request | [mamedev/mame #13867](https://github.com/mamedev/mame/pull/13867) |
+| Her source (canonical) | [`SailorSat/cabmame`, branch `c139_0277`](https://github.com/SailorSat/cabmame/tree/c139_0277) |
+| Her commits | `cee98b95353`, `78d023cd165` (tag `ss-pr13867`) |
+| MAME base | `72927ea02de`, 21 Jun 2025 (between 0.277 and 0.278) |
+| Systems | Namco System 2, System 21 (incl. Driver's Eyes), System 22 and Super System 22 |
+| Provenance | [`docs/ss-link/`](docs/ss-link/README.md) |
+
+Her own summary: "this makes 'Driver's Eyes' working. other C139/C422 games are working but the
+network is highly timing critical (unstable). this is to be considered a W.I.P."
+
+| Game | Setup | Launch |
+|---|---|---|
+| Ridge Racer Full Scale (`ridgeracf`) | 3 screens: left, center, right. The original incomplete dump, so textures are wrong | `./ss-link.sh ridgeracf` |
+| Ridge Racer 2 (`ridgera2`), Rave Racer (`raverace`) | 2 players | `./ss-link.sh ridgera2` |
+| Driver's Eyes (`driveyes`) | 3 screens in one MAME instance | `./namcoc139 driveyes` |
+| Other C139 games (Final Lap, Suzuka 8 Hours, Winning Run, Ace Driver, ...) | N linked instances; set each cabinet's number in the game's test menu | `./ss-link.sh <game> <N>` |
+
+### Build and run
+
+```sh
+make SUBTARGET=namcoc139 SOURCEFILTER=src/mame/namcoc139.flt NOWERROR=1
+# put your ROM zips in roms/
+./ss-link.sh ridgeracf               # Windows: ss-link.bat ridgeracf
+```
+
+Each window shows its role ("LEFT", "PLAYER 2", ...) for its first 10 seconds. Per-instance
+settings live in `ss-link-data/`. Run `./ss-link.sh --help` for options.
+
+### What's hers and what isn't
+
+- **Hers:** everything in her two commits: `src/mame/namco/namco_c139.cpp/.h` and the System 2,
+  21 and 22 drivers it hooks into.
+- **Not hers:** the launchers, role overlay and `ridgeracf` DIP presets, a build filter, release
+  packaging, and these docs. MAME's own CI workflows are removed. Each is listed in
+  [`docs/ss-link/README.md`](docs/ss-link/README.md). None touches her code.
+- **Related:** John Bennett's earlier link-up, which hers builds on, is on
+  [`namco-c139-jb`](../../tree/namco-c139-jb). Her later, unsubmitted rewrite (`new_c139`) is in
+  [SailorSat/C139](https://github.com/SailorSat/C139).
+
+---
+
+
 # MAME
 
 ## What is MAME?
