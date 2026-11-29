@@ -62,20 +62,24 @@ private:
 	std::string m_remotehost;
 	std::string m_remoteport;
 
-	emu_timer *m_tick_timer;
+	emu_timer *m_timer_12mhz;
 
 	class context;
 	std::unique_ptr<context> m_context;
 
 	uint8_t m_buffer[0x200];
 
-	uint16_t m_linktimer;
 	uint8_t m_linkid;
-	uint8_t m_txsize;
-	uint8_t m_txblock;
-	uint8_t m_reg_f3;
+	bool m_forward;
 
-	TIMER_CALLBACK_MEMBER(tick_timer_callback);
+	int m_irq_state;
+	uint16_t m_irq_count;
+
+	uint16_t m_txblock;
+	uint16_t m_txdelay;
+	uint16_t m_rxdelay;
+
+	TIMER_CALLBACK_MEMBER(timer_12mhz_callback);
 
 	void comm_tick();
 	void read_data(unsigned data_size);

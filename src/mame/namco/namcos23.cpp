@@ -1233,6 +1233,9 @@ It can also be used with Final Furlong when wired correctly.
 */
 
 #include "emu.h"
+
+#include "namco_c139.h"
+
 #include "bus/jvs/namcoio.h"
 #include "bus/rs232/rs232.h"
 #include "cpu/h8/h83002.h"
@@ -1557,11 +1560,6 @@ struct c421_t
 	u32 adr;
 };
 
-struct c422_t
-{
-	s16 regs[0x10];
-};
-
 struct c361_t
 {
 	emu_timer *timer;
@@ -1641,6 +1639,7 @@ public:
 		m_maincpu(*this, "maincpu"),
 		m_subcpu(*this, "subcpu"),
 		m_adc(*this, "subcpu:adc"),
+		m_c422(*this, "c422"),
 		m_jvs(*this, "jvs"),
 		m_rtc(*this, "rtc"),
 		m_settings(*this, "namco_settings"),
@@ -1771,8 +1770,7 @@ protected:
 	u16 c361_vblank_r();
 	TIMER_CALLBACK_MEMBER(c361_timer_cb);
 
-	u16 c422_r(offs_t offset);
-	void c422_w(offs_t offset, u16 data, u16 mem_mask = ~0);
+	void c422_int_w(int state);
 
 	void mcuen_w(offs_t offset, u16 data, u16 mem_mask = ~0);
 
@@ -1854,6 +1852,7 @@ protected:
 	required_device<mips3_device> m_maincpu;
 	required_device<h83002_device> m_subcpu;
 	required_device<h8_adc_device> m_adc;
+	required_device<namco_c139_device> m_c422;
 	required_device<jvs_port_device> m_jvs;
 	required_device<rtc4543_device> m_rtc;
 	required_device<namco_settings_device> m_settings;
@@ -1876,7 +1875,6 @@ protected:
 	c417_t m_c417;
 	c412_t m_c412;
 	c421_t m_c421;
-	c422_t m_c422;
 	c435_t m_c435;
 	std::unique_ptr<bitmap_ind16> m_mix_bitmap;
 
@@ -4998,35 +4996,18 @@ void namcos23_state::c421_addr_lsw_w(offs_t offset, u16 data, u16 mem_mask)
 
 // C422
 
-u16 namcos23_state::c422_r(offs_t offset)
+void namcos23_state::c422_int_w(int state)
 {
-	LOGMASKED(LOG_C422_UNK, "%s: c422 reg[%d] read: %04x\n", machine().describe_context(), offset, m_c422.regs[offset]);
-	return m_c422.regs[offset];
-}
-
-void namcos23_state::c422_w(offs_t offset, u16 data, u16 mem_mask)
-{
-	switch (offset)
+	if (state == ASSERT_LINE)
 	{
-	case 1:
-		LOGMASKED(LOG_C422_IRQ, "%s: c422_w: offset 1: %04x\n", machine().describe_context(), data);
-		if (data == 0xfffb)
-		{
-			LOGMASKED(LOG_C422_IRQ, "%s: c422_w: raise IRQ 3\n", machine().describe_context());
-			irq_update(m_main_irqcause | MAIN_C422_IRQ);
-		}
-		else if (data == 0x000f)
-		{
-			LOGMASKED(LOG_C422_IRQ, "%s: c422_w: ack IRQ 3\n", machine().describe_context());
-			irq_update(m_main_irqcause & ~MAIN_C422_IRQ);
-		}
-		break;
-	default:
-		LOGMASKED(LOG_C422_UNK, "%s: c422 unknown write %x = %04x & %04x\n", machine().describe_context(), offset, data, mem_mask);
-		break;
+		LOGMASKED(LOG_C422_IRQ, "%s: c422_w: raise IRQ 3\n", machine().describe_context());
+		irq_update(m_main_irqcause | MAIN_C422_IRQ);
 	}
-
-	COMBINE_DATA(&m_c422.regs[offset]);
+	else
+	{
+		LOGMASKED(LOG_C422_IRQ, "%s: c422_w: ack IRQ 3\n", machine().describe_context());
+		irq_update(m_main_irqcause & ~MAIN_C422_IRQ);
+	}
 }
 
 
@@ -5456,8 +5437,8 @@ void gorgon_state::mips_map(address_map &map)
 	map(0x0c000000, 0x0c00ffff).ram().share("nvram"); // Backup RAM
 
 	map(0x0f000000, 0x0f000003).rw(FUNC(gorgon_state::sub_comm_r), FUNC(gorgon_state::sub_comm_w));
-	map(0x0f200000, 0x0f203fff).ram(); // C422 RAM
-	map(0x0f300000, 0x0f30000f).rw(FUNC(gorgon_state::c422_r), FUNC(gorgon_state::c422_w)); // C422 registers
+	map(0x0f200000, 0x0f203fff).m(m_c422, FUNC(namco_c139_device::data_map)); // C422 RAM
+	map(0x0f300000, 0x0f30000f).m(m_c422, FUNC(namco_c139_device::regs_map)); // C422 registers
 }
 
 // (Super) System 23
@@ -5466,8 +5447,8 @@ void namcos23_state::mips_map(address_map &map)
 	namcos23_state::mips_base_map(map);
 
 	map(0x06000000, 0x0600ffff).ram().share("nvram"); // Backup RAM
-	map(0x06200000, 0x06203fff).ram(); // C422 RAM
-	map(0x06400000, 0x0640000f).rw(FUNC(namcos23_state::c422_r), FUNC(namcos23_state::c422_w)); // C422 registers
+	map(0x06200000, 0x06203fff).m(m_c422, FUNC(namco_c139_device::data_map)); // C422 RAM
+	map(0x06400000, 0x0640000f).m(m_c422, FUNC(namco_c139_device::regs_map)); // C422 registers
 	map(0x06800000, 0x0681dfff).ram().w(FUNC(namcos23_state::textchar_w)).share("charram"); // Text CGRAM (C361)
 	map(0x0681e000, 0x0681ffff).ram().w(FUNC(namcos23_state::textram_w)).share("textram"); // Text VRAM (C361)
 
@@ -5516,8 +5497,8 @@ void crszone_state::mips_map(address_map &map)
 	map(0x14400000, 0x1440ffff).ram().share("shared_ram"); // Communication RAM (C416)
 	map(0x14c3ff00, 0x14c3ff0f).w(FUNC(crszone_state::mcuen_w));
 	map(0x16000000, 0x1600ffff).ram().share("nvram"); // Backup RAM
-	map(0x16200000, 0x16203fff).ram(); // C422 RAM
-	map(0x16400000, 0x1640000f).rw(FUNC(crszone_state::c422_r), FUNC(crszone_state::c422_w)); // C422 registers
+	map(0x16200000, 0x16203fff).m(m_c422, FUNC(namco_c139_device::data_map)); // C422 RAM
+	map(0x16400000, 0x1640000f).m(m_c422, FUNC(namco_c139_device::regs_map)); // C422 registers
 	map(0x16800000, 0x1681dfff).ram().w(FUNC(crszone_state::textchar_w)).share("charram"); // Text CGRAM (C361)
 	map(0x1681e000, 0x1681ffff).ram().w(FUNC(crszone_state::textram_w)).share("textram"); // Text VRAM (C361)
 
@@ -5937,8 +5918,6 @@ void namcos23_state::machine_start()
 	save_item(NAME(m_c421.sram));
 	save_item(NAME(m_c421.adr));
 
-	save_item(NAME(m_c422.regs));
-
 	save_item(NAME(m_jvs_sense));
 	save_item(NAME(m_main_irqcause));
 
@@ -6195,6 +6174,9 @@ void gorgon_state::gorgon(machine_config &config)
 	{
 		configure_jvs(dynamic_cast<device_jvs_interface &>(*device));
 	});
+
+	NAMCO_C139(config, m_c422, 0U);
+	m_c422->irq_cb().set(FUNC(gorgon_state::c422_int_w));
 }
 
 void gorgon_state::finfurl(machine_config &config)
@@ -6271,6 +6253,9 @@ void namcos23_state::s23(machine_config &config)
 	{
 		configure_jvs(dynamic_cast<device_jvs_interface &>(*device));
 	});
+
+	NAMCO_C139(config, m_c422, 0U);
+	m_c422->irq_cb().set(FUNC(namcos23_state::c422_int_w));
 }
 
 void namcos23_state::configure_jvs(device_jvs_interface &io)
