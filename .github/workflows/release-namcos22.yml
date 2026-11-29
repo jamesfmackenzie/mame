@@ -150,7 +150,7 @@ jobs:
           --target "${{ github.sha }}" \
           --prerelease --latest=false \
           --title "SailorSat's Namco C139 link-up (MAME PR #13867) - ${{ github.event.inputs.tag }}" \
-          --notes "Not official MAME. Ariane Fugmann (SailorSat)'s Namco C139 link-up, MAME pull request #13867 (https://github.com/mamedev/mame/pull/13867, June 2025), built unmodified on its own MAME base. Covers Namco System 2, System 21 (including Driver's Eyes) and System 22 / Super System 22. Unzip, put ROMs in roms/, run ss-link.sh <game> (Windows: ss-link.bat <game>). Her canonical source is branch c139_0277 of https://github.com/SailorSat/cabmame. Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/ss-link/ for provenance." \
+          --notes "Not official MAME. Ariane Fugmann (SailorSat)'s Namco C139 link-up, MAME pull request #13867 (https://github.com/mamedev/mame/pull/13867, June 2025), built unmodified on its own MAME base. Covers Namco System 2, System 21 (including Driver's Eyes) and System 22 / Super System 22. Known issue: side screens sometimes show missing road and scenery; testing traced this to the June 2025 MAME base, not her C139 code. Unzip, put ROMs in roms/, run ss-link.sh <game> (Windows: ss-link.bat <game>). Her canonical source is branch c139_0277 of https://github.com/SailorSat/cabmame. Built from branch \`${{ github.ref_name }}\` at \`${{ github.sha }}\`; see the branch README and docs/ss-link/ for provenance." \
           artifacts/namcoc139-linux/namcoc139-linux.zip \
           artifacts/namcoc139-macos/namcoc139-macos.zip \
           artifacts/namcoc139-windows/namcoc139-windows.zip \

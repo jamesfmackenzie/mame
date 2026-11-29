@@ -22,6 +22,10 @@ base)**, plus launchers, docs and release builds.
 | Systems | Namco System 2, System 21 (incl. Driver's Eyes), System 22 and Super System 22 |
 | Provenance | [`docs/ss-link/`](docs/ss-link/README.md) |
 
+**Known issue:** the side screens sometimes show missing road and scenery (black areas where the
+center screen draws normally). Our testing traced this to the June 2025 MAME base, not her C139 code:
+other C139 code built on this base shows the same gaps, and her code on current MAME doesn't.
+
 Her own summary: "this makes 'Driver's Eyes' working. other C139/C422 games are working but the
 network is highly timing critical (unstable). this is to be considered a W.I.P."
 

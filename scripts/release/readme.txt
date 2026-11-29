@@ -29,6 +29,11 @@ Per-instance settings are kept in ss-link-data/.
 macOS: the first time, right-click namcoc139 and choose Open, because the
 binary isn't signed by an identified developer.
 
+Known issue
+-----------
+The side screens sometimes show missing road and scenery. Testing traced
+this to the June 2025 MAME base this is built on, not to her C139 code.
+
 Contents
 --------
   namcoc139 / namcoc139.exe  MAME with Namco System 2, 21, 22 and Super 22

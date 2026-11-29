@@ -57,7 +57,16 @@ it changes no code.
 
 On macOS (Nov 2026), `./ss-link.sh ridgeracf`: all three instances connect
 (both directions of each ring link established), and the side instances show
-side views. The startup log shows many "TX connect error" lines while the other
+side views.
+
+**Known issue: side-screen gaps.** At times the side screens show missing road
+and scenery (black areas; in one 70-second attract-mode run, up to 58% of a side
+screen's lower half, against at most 11% on the center). This follows the MAME
+base, not her code: in our tests, other C139 code (ours) built into this June
+2025 tree shows the same gaps at the same moments, and her C139 code on current
+MAME (April 2026) doesn't. John Bennett's MAME 0.251 build shows an almost
+identical pattern. Part of the black is Full Scale's own wrong textures, which
+show on the center screen too. The startup log shows many "TX connect error" lines while the other
 instances start; that's her code retrying, and it stops once all are running.
 Not tested: Windows and Linux builds, `ss-link.bat`, and games other than
 `ridgeracf` (no ROMs).
